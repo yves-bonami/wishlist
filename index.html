@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yves’ wishlist</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1100px,91%);background:#faf8f1;color:#20201e;font:16px Arial,sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0;border-bottom:2px solid}strong{font-size:21px;letter-spacing:-1px}
+button,a,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1.5px solid;border-radius:30px;padding:10px 16px;text-decoration:none}
+button:hover,a:hover,.on{background:#20201e;color:white;border-color:#20201e}
+h1{font-size:clamp(46px,8vw,100px);letter-spacing:-.075em;line-height:1;margin:55px 0 32px}
+em{color:#eb492a;font-style:normal}nav{margin-bottom:24px;flex-wrap:wrap}nav div{display:flex;gap:6px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:22px}
+article{border:2px solid;border-radius:16px;overflow:hidden;background:#fffefa}
+figure{margin:0;border-bottom:2px solid;display:grid;place-items:center;height:235px}
+svg{width:100%;height:100%;max-height:230px}section{padding:22px}
+h2{font-size:23px;letter-spacing:-1px;margin:0}p{line-height:1.45;color:#57564e;margin:12px 0 22px}
+a{display:inline-block;font-weight:bold;font-size:14px}footer{margin:40px 0;padding:20px 0;border-top:1px solid;font-size:14px}
+@media(max-width:600px){button,select{font-size:14px;padding:9px 12px}h1{margin-top:36px}}
+</style>
+<header><strong><em>✳</em> Yves Bonami</strong><button id="share">Share list ↗</button></header>
+<h1>My wishlist<em>.</em></h1>
+<nav><div id="filters"></div><select aria-label="Sort gifts"><option>List order</option><option>Price ↑</option><option>Price ↓</option></select></nav>
+<main></main><footer><span id="count"></span><span id="sample"></span></footer>
+<script>
+// Edit this list, then set demo to false. Use an image URL or a relative file path for image.
+const demo = true;
+const gifts = [
+ {name:"Vinyl record",category:"Music",price:30,note:"An album you love and think I should hear.",art:"record",image:"",url:""},
+ {name:"Game controller",category:"Gaming",price:45,note:"A wireless controller for the living room.",art:"pad",image:"",url:""},
+ {name:"Guitar picks",category:"Music",price:8,note:"A mixed pack to try different thicknesses.",art:"picks",image:"",url:""}
+];
+const art={
+record:['#ffac91','<g transform="rotate(-12 150 110)"><circle cx="181" cy="112" r="87"/><circle cx="181" cy="112" r="74" fill="none" stroke="#555" stroke-width="9" stroke-dasharray="65 51"/><circle cx="181" cy="112" r="30" fill="#ffd443"/><circle cx="181" cy="112" r="5"/><path fill="#fff5dd" d="M37 24h145v174H37z"/><path d="M38 196L181 25v171Z" fill="#224be5"/><circle cx="87" cy="78" r="36" fill="#ff492b"/></g>'],
+pad:['#a8bdfb','<g transform="rotate(12 150 110)" stroke-width="5"><path d="M94 58Q59 52 47 108L34 168Q33 217 76 189L110 149H190L224 189Q267 217 266 168L253 108Q241 52 206 58Z"/><path fill="#fff8e4" d="M94 46Q59 40 47 96L34 156Q33 205 76 177L110 137H190L224 177Q267 205 266 156L253 96Q241 40 206 46Z"/><path d="M80 68h14v16h16v14H94v16H80V98H64V84h16Z"/><circle cx="200" cy="99" r="11" fill="#fe502a"/><circle cx="227" cy="80" r="11" fill="#ffce29"/><path d="M132 108h11m13 0h11"/></g>'],
+picks:['#f6d569','<defs><path id="pick" d="M150 197Q132 197 82 99Q43 18 150 22Q257 18 218 99Q168 197 150 197Z"/></defs><use href="#pick" transform="rotate(-32 150 190)"/><use href="#pick" fill="#fff6e3" transform="rotate(32 150 190)"/><use href="#pick" fill="#fc502c"/><path d="M150 49Q153 85 185 88Q153 91 150 133Q147 91 115 88Q147 85 150 49Z" fill="#fff6e3"/>']
+};
+const $=s=>document.querySelector(s);
+let category='All';
+function add(parent,tag,value=''){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+function render(){
+ const main=$('main');main.replaceChildren();$('#filters').replaceChildren();
+ for(const c of new Set(['All',...gifts.map(g=>g.category)])){
+ const b=add($('#filters'),'button',c);b.classList.toggle('on',category===c);b.setAttribute('aria-pressed',category===c);b.onclick=()=>{category=c;render();$('#filters .on').focus()}}
+ const items=gifts.filter(g=>category==='All'||g.category===category),sort=$('select').selectedIndex;
+ if(sort)items.sort((a,b)=>(a.price-b.price)*(sort===1?1:-1));
+ for(const g of items){
+ const card=add(main,'article'),fig=add(card,'figure'),[color,svg]=art[g.art]||['#d5e5bb','<path d="M60 88h180v105H60zM46 59h208v38H46z"/><path stroke="#fff" stroke-width="18" d="M150 60v133"/>'];
+ fig.style.background=color;
+ if(g.image){const img=add(fig,'img');img.src=g.image;img.alt=g.name;img.style='width:100%;height:230px;object-fit:contain'}
+ else fig.innerHTML='<svg aria-hidden="true" viewBox="0 0 300 220" fill="#20201e" stroke="#20201e" stroke-width="4" stroke-linejoin="round">'+svg+'</svg>';
+ const info=add(card,'section'),row=add(info,'div');row.className='row';add(row,'h2',g.name);add(row,'strong','€'+g.price);add(info,'p',g.note);
+ if(g.url){const a=add(info,'a','View gift ↗');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer'}
+ }
+ $('#count').textContent=items.length+' gift'+(items.length===1?'':'s');
+ $('#sample').textContent=demo?'Sample gifts · Preview':'';
+}
+$('select').onchange=render;
+$('#share').onclick=async()=>{
+ if(location.protocol==='file:'){alert('Share the published page once it is online.');return}
+ try{if(navigator.share)await navigator.share({title:document.title,url:location.href});
+ else{await navigator.clipboard.writeText(location.href);$('#share').textContent='Link copied ✓'}}
+ catch(e){if(e.name!=='AbortError')prompt('Copy this link',location.href)}
+};render();
+</script></html>
