@@ -58,7 +58,7 @@ a{display:inline-block;font-weight:bold;font-size:14px}
 figure{position:relative}
 .preview{position:absolute;bottom:10px;right:10px;background:white;color:#20201e;border:2px solid #20201e;border-radius:9px;padding:4px;box-shadow:2px 3px #20201e;cursor:zoom-in}
 .preview img{display:block;width:68px;height:72px;object-fit:contain;background:white}
-.preview:is(:hover,:focus-visible){transform:translateY(-3px)}
+
 dialog{background:white;color:#20201e;padding:12px;border:2px solid;border-radius:14px;max-width:92vw}
 dialog::backdrop{background:#000b}
 dialog img{display:block;max-width:100%;max-height:70vh;margin:auto;object-fit:contain}
@@ -83,8 +83,24 @@ article a.gift,article a.gift:hover,[data-theme=dark] article a.gift:hover{posit
 .gift:is(:hover,:focus-visible) span{background:#20201e;color:white}
 .gift:focus-visible{outline:4px solid #3879ff;outline-offset:-4px}
 section p{margin-bottom:0}
+
+@keyframes glow {
+  from { opacity:.62 }
+  to { opacity:1 }
+}
+@keyframes dim { from { background:transparent } }
+@media (prefers-reduced-motion:no-preference) {
+  .lights circle { animation:glow var(--period,2s) ease-in-out var(--phase,0s) infinite alternate }
+  html,body,p,.dot,.lights,#theme,figure { transition:background-color .28s,color .28s,border-color .28s }
+  article { transition:transform .18s,box-shadow .18s,background-color .28s,border-color .28s }
+  dialog[open]::backdrop { animation:dim .24s ease-out }
+  @media (hover:hover) and (pointer:fine) {
+    article:hover { transform:translateY(-4px);box-shadow:4px 5px #20201e }
+    [data-theme=dark] article:hover { box-shadow:4px 5px #ff7959 }
+  }
+}
 </style>
-<svg class="lights" aria-hidden="true"><defs><pattern id="strand" width="240" height="42" patternUnits="userSpaceOnUse"><path d="M0 1Q120 39 240 1" stroke="currentColor" stroke-width="2.5" fill="none"/><g transform="translate(20 7) rotate(16)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#ed4434"/></g><g transform="translate(60 15) rotate(10)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#f8bf28"/></g><g transform="translate(100 19) rotate(3)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#1a946a"/></g><g transform="translate(140 19) rotate(-4)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#ed4434"/></g><g transform="translate(180 15) rotate(-10)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#f8bf28"/></g><g transform="translate(220 7) rotate(-17)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#1a946a"/></g></pattern></defs><rect width="100%" height="42" fill="url(#strand)"/></svg>
+<svg class="lights" aria-hidden="true"><g id="strand"><path d="M0 1Q120 39 240 1" stroke="currentColor" stroke-width="2.5" fill="none"/><g transform="translate(20 7) rotate(16)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#ed4434"/></g><g transform="translate(60 15) rotate(10)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#f8bf28"/></g><g transform="translate(100 19) rotate(3)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#1a946a"/></g><g transform="translate(140 19) rotate(-4)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#ed4434"/></g><g transform="translate(180 15) rotate(-10)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#f8bf28"/></g><g transform="translate(220 7) rotate(-17)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#1a946a"/></g></g></svg>
 <div class="heading"><h1>Yves' Kerstlijst<span class="dot">.</span></h1><button id="theme" aria-label="Donkere modus" title="Wissel tussen licht en donker">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
@@ -141,7 +157,19 @@ function render(){
      $('#product').textContent=g.name;
      $('dialog img').src=g.image;
      $('dialog img').alt='Cover van '+g.name;
-     $('dialog').showModal();
+     const dialog=$('dialog');
+     const start=thumb.getBoundingClientRect();
+     dialog.showModal();
+     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+       const end=dialog.getBoundingClientRect();
+       const dx=start.left-end.left+(start.width-end.width)/2;
+       const dy=start.top-end.top+(start.height-end.height)/2;
+       const scale=Math.min(start.width/end.width,start.height/end.height);
+       dialog.animate([
+         {transform:`translate(${dx}px,${dy}px) scale(${scale})`,opacity:.45},
+         {transform:'none',opacity:1}
+       ],{duration:280,easing:'cubic-bezier(.2,.8,.25,1)'});
+     }
    };
  }
  const info=add(card,'section'),row=add(info,'div');row.className='row';add(row,'h2',g.name);if(g.price!=null)add(row,'strong',(g.from?'Vanaf ':g.estimate?'≈ ':'')+'€ '+g.price.toLocaleString('nl-BE',{minimumFractionDigits:2}));add(info,'p',g.note);
@@ -150,5 +178,17 @@ function render(){
 }
 $('dialog button').onclick=()=>$('dialog').close();
 $('dialog').onclick=e=>{if(e.target===$('dialog')) $('dialog').close()};
+// Repeat the wire across the maximum page width, with independent bulb timing.
+const strand=$('#strand');
+for(let offset=240;offset<1100;offset+=240){
+  const copy=strand.cloneNode(true);
+  copy.removeAttribute('id');
+  copy.setAttribute('transform',`translate(${offset} 0)`);
+  strand.after(copy);
+}
+document.querySelectorAll('.lights circle').forEach((bulb,i)=>{
+  bulb.style.setProperty('--period', (1800+i*137%1300)+'ms');
+  bulb.style.setProperty('--phase', (-i*971%4600)+'ms');
+});
 render();
 </script></html>
