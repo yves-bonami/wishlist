@@ -44,8 +44,8 @@ a{display:inline-block;font-weight:bold;font-size:14px}
 @media(max-width:600px){button{font-size:14px;padding:9px 12px}}
 
 
-#snow,#theme{padding:8px;display:grid;place-items:center}
-#snow svg,#theme svg{width:20px;height:20px}
+#theme{padding:8px;display:grid;place-items:center}
+#theme svg{width:20px;height:20px}
 [data-theme=light] .sun,[data-theme=dark] .moon{display:none}
 [data-theme=dark]{color-scheme:dark;background:#161615}
 [data-theme=dark] body{background:#161615;color:#faf8f1}
@@ -99,7 +99,6 @@ section p{margin-bottom:0}
     [data-theme=dark] article:hover { box-shadow:4px 5px #ff7959 }
   }
 }
-#snow{margin-left:auto}
 #snowfall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
 @media(max-width:480px){
   .heading{gap:6px}
@@ -107,11 +106,7 @@ section p{margin-bottom:0}
 }
 </style>
 <svg class="lights" aria-hidden="true"><g id="strand"><path d="M0 1Q120 39 240 1" stroke="currentColor" stroke-width="2.5" fill="none"/><g transform="translate(20 7) rotate(16)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#ed4434"/></g><g transform="translate(60 15) rotate(10)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#f8bf28"/></g><g transform="translate(100 19) rotate(3)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#1a946a"/></g><g transform="translate(140 19) rotate(-4)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#ed4434"/></g><g transform="translate(180 15) rotate(-10)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#f8bf28"/></g><g transform="translate(220 7) rotate(-17)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#1a946a"/></g></g></svg>
-<div class="heading"><h1>Yves' Kerstlijst<span class="dot">.</span></h1><button id="snow" aria-label="Laat het sneeuwen" title="Laat het sneeuwen of schud je telefoon">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path id="ice" d="M12 2V22M9 4L12 7L15 4M9 20L12 17L15 20"/>
-<use href="#ice" transform="rotate(60 12 12)"/><use href="#ice" transform="rotate(120 12 12)"/>
-</svg></button><button id="theme" aria-label="Donkere modus" title="Wissel tussen licht en donker">
+<div class="heading"><h1>Yves' Kerstlijst<span class="dot">.</span></h1><button id="theme" aria-label="Donkere modus" title="Wissel tussen licht en donker">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -278,19 +273,6 @@ function detectShake(event){
     snow();
   }
 }
-const motion=window.DeviceMotionEvent;
-const listenForShake=()=>window.addEventListener('devicemotion',detectShake);
-if(motion && !motion.requestPermission) listenForShake();
-let needsPermission=Boolean(motion?.requestPermission);
-$('#snow').onclick=async()=>{
-  if(needsPermission){
-    try{
-      if(await motion.requestPermission()==='granted'){
-        listenForShake();
-        needsPermission=false;
-      }
-    }catch{ /* The button still works without sensor access. */ }
-  }
-  snow();
-};
+// Only use motion events the browser already permits.
+window.addEventListener('devicemotion',detectShake);
 </script></html>
