@@ -40,7 +40,7 @@ a{display:inline-block;font-weight:bold;font-size:14px}
 [data-theme=dark] figure{border-color:#74746c}
 [data-theme=dark] p{color:#d1d0c7}
 
-[data-theme=dark] :is(button:hover,a:hover){background:#faf8f1;color:#161615;border-color:#faf8f1}
+[data-theme=dark] :is(button:hover,a:not(.gift):hover){background:#faf8f1;color:#161615;border-color:#faf8f1}
 
 figure{position:relative}
 .preview{position:absolute;bottom:10px;right:10px;background:white;color:#20201e;border:2px solid #20201e;border-radius:9px;padding:4px;box-shadow:2px 3px #20201e;cursor:zoom-in}
@@ -51,12 +51,28 @@ dialog::backdrop{background:#000b}
 dialog img{display:block;max-width:100%;max-height:70vh;margin:auto;object-fit:contain}
 dialog .row{margin-bottom:10px}
 dialog button{padding:6px 12px;font-size:20px}
-@media(max-width:600px){figure>svg{width:78%;margin-right:18%}}
+
 .heading{margin:clamp(28px,5vw,56px) 0 32px}
 h1{font-size:clamp(28px,8vw,88px);letter-spacing:-.065em;line-height:1;margin:0}
 main{padding-bottom:32px}
+
+.dot{color:#e83e29}
+[data-theme=dark] .dot{color:#ff7359}
+.lights{display:block;width:100%;height:42px;color:#245640}
+[data-theme=dark] .lights{color:#8fba9c}
+[data-theme=dark] .lights circle{filter:drop-shadow(0 1px 4px #ffcb6177)}
+.heading{margin-top:clamp(16px,3vw,32px)}
+article{position:relative}
+figure>svg{width:calc(100% - 96px);margin-right:88px}
+.preview{z-index:2}
+article a.gift,article a.gift:hover,[data-theme=dark] article a.gift:hover{position:absolute;inset:0;background:transparent;color:#20201e;border:0;border-radius:12px;padding:0}
+.gift span{position:absolute;top:103px;right:10px;width:80px;text-align:center;padding:7px 0;font-size:12px;background:#fffaf0;border:2px solid #20201e;border-radius:20px}
+.gift:is(:hover,:focus-visible) span{background:#20201e;color:white}
+.gift:focus-visible{outline:4px solid #3879ff;outline-offset:-4px}
+section p{margin-bottom:0}
 </style>
-<div class="heading"><h1>Yves' Wishlist</h1><button id="theme" aria-label="Dark mode" title="Toggle dark mode">
+<svg class="lights" aria-hidden="true"><defs><pattern id="strand" width="240" height="42" patternUnits="userSpaceOnUse"><path d="M0 1Q120 39 240 1" stroke="currentColor" stroke-width="2.5" fill="none"/><g transform="translate(20 7) rotate(16)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#ed4434"/></g><g transform="translate(60 15) rotate(10)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#f8bf28"/></g><g transform="translate(100 19) rotate(3)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#1a946a"/></g><g transform="translate(140 19) rotate(-4)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#ed4434"/></g><g transform="translate(180 15) rotate(-10)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#f8bf28"/></g><g transform="translate(220 7) rotate(-17)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#1a946a"/></g></pattern></defs><rect width="100%" height="42" fill="url(#strand)"/></svg>
+<div class="heading"><h1>Yves' Wishlist<span class="dot">.</span></h1><button id="theme" aria-label="Dark mode" title="Toggle dark mode">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -102,7 +118,7 @@ function render(){
    };
  }
  const info=add(card,'section'),row=add(info,'div');row.className='row';add(row,'h2',g.name);if(g.price!=null)add(row,'strong',(g.estimate?'≈€':'€')+g.price);add(info,'p',g.note);
- if(g.url){const a=add(info,'a','View gift ↗');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer'}
+ if(g.url){const a=add(card,'a');a.className='gift';add(a,'span','View gift ↗');a.setAttribute('aria-label','View gift: '+g.name+' (opens in a new tab)');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer'}
  }
 }
 $('dialog button').onclick=()=>$('dialog').close();
