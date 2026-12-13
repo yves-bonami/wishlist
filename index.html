@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8">
+<html lang="nl-BE"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yves' Wishlist</title>
+<title>Yves' Kerstlijst</title>
 <script>
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 let theme;
@@ -72,12 +72,12 @@ article a.gift,article a.gift:hover,[data-theme=dark] article a.gift:hover{posit
 section p{margin-bottom:0}
 </style>
 <svg class="lights" aria-hidden="true"><defs><pattern id="strand" width="240" height="42" patternUnits="userSpaceOnUse"><path d="M0 1Q120 39 240 1" stroke="currentColor" stroke-width="2.5" fill="none"/><g transform="translate(20 7) rotate(16)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#ed4434"/></g><g transform="translate(60 15) rotate(10)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#f8bf28"/></g><g transform="translate(100 19) rotate(3)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#1a946a"/></g><g transform="translate(140 19) rotate(-4)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#ed4434"/></g><g transform="translate(180 15) rotate(-10)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#f8bf28"/></g><g transform="translate(220 7) rotate(-17)"><rect x="-3" width="6" height="8" fill="currentColor"/><circle cy="12" r="6" fill="#1a946a"/></g></pattern></defs><rect width="100%" height="42" fill="url(#strand)"/></svg>
-<div class="heading"><h1>Yves' Wishlist<span class="dot">.</span></h1><button id="theme" aria-label="Dark mode" title="Toggle dark mode">
+<div class="heading"><h1>Yves' Kerstlijst<span class="dot">.</span></h1><button id="theme" aria-label="Donkere modus" title="Wissel tussen licht en donker">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
 </svg></button></div>
-<dialog aria-labelledby="product"><div class="row"><strong id="product"></strong><button aria-label="Close preview">×</button></div><img alt=""></dialog>
+<dialog aria-labelledby="product"><div class="row"><strong id="product"></strong><button aria-label="Voorbeeld sluiten">×</button></div><img alt=""></dialog>
 <main></main>
 <script>
 applyTheme();
@@ -87,9 +87,9 @@ document.getElementById('theme').onclick = () => {
   try { localStorage.setItem('wishlist-theme', theme); } catch {}
 };
 const gifts = [
- {name:"Hypermedia Systems",note:"Carson Gross, Adam Stepinski & Deniz Akşimşek · Hardcover",image:"covers/hypermedia.webp",art:"hyper",url:"https://www.amazon.com.be/-/en/dp/B0C9S88QV6/"},
- {name:"Perfecth",price:26.99,estimate:true,note:"Queens of the Stone Age · Vinyl LP · Standard edition",image:"covers/perfecth.webp",art:"record",url:"https://www.bol.com/be/nl/p/perfecth/9300000377002486/"},
- {name:"Don't Mess Up Your Rice",price:26.18,note:"Nigel Ng (Uncle Roger) · English hardcover",image:"covers/rice.webp",art:"rice",url:"https://www.bol.com/be/nl/p/don-t-mess-up-your-rice/9300000266607517/"}
+ {name:"Hypermedia Systems",note:"Carson Gross, Adam Stepinski & Deniz Akşimşek · Harde kaft",image:"covers/hypermedia.webp",art:"hyper",url:"https://www.amazon.com.be/-/en/dp/B0C9S88QV6/"},
+ {name:"Perfecth",price:26.99,estimate:true,note:"Queens of the Stone Age · Lp · Standaardeditie",image:"covers/perfecth.webp",art:"record",url:"https://www.bol.com/be/nl/p/perfecth/9300000377002486/"},
+ {name:"Don't Mess Up Your Rice",price:26.18,note:"Nigel Ng (Uncle Roger) · Engelstalige uitgave met harde kaft",image:"covers/rice.webp",art:"rice",url:"https://www.bol.com/be/nl/p/don-t-mess-up-your-rice/9300000266607517/"}
 ];
 const art={
 hyper:['#a1cfbf','<g transform="rotate(-12 150 110)" stroke-linejoin="round"><path fill="#fff9eb" d="M75 26H218V205H75Q61 205 61 191V40Z"/><path d="M62 190V32Q62 20 74 20H218V179H75Q62 179 62 190Z"/><path d="M82 21V177" stroke="#fff9eb"/><circle cx="150" cy="96" r="52" fill="#ff6747"/><path d="M133 80L114 96L133 112M168 80L187 96L168 112M157 69L144 123" fill="none" stroke="#fff9eb" stroke-width="8"/></g>'],
@@ -108,17 +108,17 @@ function render(){
  fig.innerHTML='<svg aria-hidden="true" viewBox="0 0 300 220" fill="#20201e" stroke="#20201e" stroke-width="4" stroke-linejoin="round">'+svg+'</svg>';
  if(g.image){
    const b=add(fig,'button');b.className='preview';
-   b.setAttribute('aria-label','Preview '+g.name);b.title='Preview product';
+   b.setAttribute('aria-label','Bekijk de foto van '+g.name);b.title='Bekijk de foto';
    const thumb=add(b,'img');thumb.src=g.image;thumb.alt='';
    b.onclick=()=>{
      $('#product').textContent=g.name;
      $('dialog img').src=g.image;
-     $('dialog img').alt=g.name+' cover';
+     $('dialog img').alt='Cover van '+g.name;
      $('dialog').showModal();
    };
  }
- const info=add(card,'section'),row=add(info,'div');row.className='row';add(row,'h2',g.name);if(g.price!=null)add(row,'strong',(g.estimate?'≈€':'€')+g.price);add(info,'p',g.note);
- if(g.url){const a=add(card,'a');a.className='gift';add(a,'span','View gift ↗');a.setAttribute('aria-label','View gift: '+g.name+' (opens in a new tab)');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer'}
+ const info=add(card,'section'),row=add(info,'div');row.className='row';add(row,'h2',g.name);if(g.price!=null)add(row,'strong',(g.estimate?'≈ ':'')+'€ '+g.price.toLocaleString('nl-BE',{minimumFractionDigits:2}));add(info,'p',g.note);
+ if(g.url){const a=add(card,'a');a.className='gift';add(a,'span','Bekijk ↗');a.setAttribute('aria-label','Bekijk het cadeau: '+g.name+' (opent in een nieuw tabblad)');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer'}
  }
 }
 $('dialog button').onclick=()=>$('dialog').close();
