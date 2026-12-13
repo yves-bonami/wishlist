@@ -22,7 +22,7 @@ button,a,select{font:inherit;color:inherit;cursor:pointer;background:transparent
 button:hover,a:hover,.on{background:#20201e;color:white;border-color:#20201e}
 h1{font-size:clamp(46px,8vw,100px);letter-spacing:-.075em;line-height:1;margin:55px 0 32px}
 em{color:#eb492a;font-style:normal}nav{margin-bottom:24px;flex-wrap:wrap}nav div{display:flex;gap:6px;flex-wrap:wrap}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:22px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:22px}
 article{border:2px solid;border-radius:16px;overflow:hidden;background:#fffefa}
 figure{margin:0;border-bottom:2px solid;display:grid;place-items:center;height:235px}
 svg{width:100%;height:100%;max-height:230px}section{padding:22px}
@@ -58,14 +58,11 @@ document.getElementById('theme').onclick = () => {
   applyTheme();
   try { localStorage.setItem('wishlist-theme', theme); } catch {}
 };
-// Edit this list, then set demo to false. Use an image URL or a relative file path for image.
-const demo = true;
 const gifts = [
- {name:"Vinyl record",category:"Music",price:30,note:"An album you love and think I should hear.",art:"record",image:"",url:""},
- {name:"Game controller",category:"Gaming",price:45,note:"A wireless controller for the living room.",art:"pad",image:"",url:""},
- {name:"Guitar picks",category:"Music",price:8,note:"A mixed pack to try different thicknesses.",art:"picks",image:"",url:""}
+ {name:"Don't Mess Up Your Rice",category:"Books",price:26.18,note:"Nigel Ng (Uncle Roger) · English hardcover",art:"rice",url:"https://www.bol.com/be/nl/p/don-t-mess-up-your-rice/9300000266607517/"}
 ];
 const art={
+rice:['#ffad85','<g stroke-width="5"><path d="M146 124L234 22M170 125L265 40" stroke-width="8"/><path fill="#fff9e6" d="M57 123Q45 95 76 88Q77 62 106 64Q122 38 151 56Q185 40 195 69Q225 65 228 91Q256 95 243 123Z"/><path d="M99 90l6 -4m33 -10l6 3m18 16l7 -5m28 6l5 4" stroke-linecap="round"/><path d="M113 178h74v23h-74z"/><path fill="#284cdb" d="M48 116H252C235 221 65 221 48 116Z"/><path d="M56 137H244" stroke="#fff9e6" stroke-width="8"/></g>'],
 record:['#ffac91','<g transform="rotate(-12 150 110)"><circle cx="181" cy="112" r="87"/><circle cx="181" cy="112" r="74" fill="none" stroke="#555" stroke-width="9" stroke-dasharray="65 51"/><circle cx="181" cy="112" r="30" fill="#ffd443"/><circle cx="181" cy="112" r="5"/><path fill="#fff5dd" d="M37 24h145v174H37z"/><path d="M38 196L181 25v171Z" fill="#224be5"/><circle cx="87" cy="78" r="36" fill="#ff492b"/></g>'],
 pad:['#a8bdfb','<g transform="rotate(12 150 110)" stroke-width="5"><path d="M94 58Q59 52 47 108L34 168Q33 217 76 189L110 149H190L224 189Q267 217 266 168L253 108Q241 52 206 58Z"/><path fill="#fff8e4" d="M94 46Q59 40 47 96L34 156Q33 205 76 177L110 137H190L224 177Q267 205 266 156L253 96Q241 40 206 46Z"/><path d="M80 68h14v16h16v14H94v16H80V98H64V84h16Z"/><circle cx="200" cy="99" r="11" fill="#fe502a"/><circle cx="227" cy="80" r="11" fill="#ffce29"/><path d="M132 108h11m13 0h11"/></g>'],
 picks:['#f6d569','<defs><path id="pick" d="M150 197Q132 197 82 99Q43 18 150 22Q257 18 218 99Q168 197 150 197Z"/></defs><use href="#pick" transform="rotate(-32 150 190)"/><use href="#pick" fill="#fff6e3" transform="rotate(32 150 190)"/><use href="#pick" fill="#fc502c"/><path d="M150 49Q153 85 185 88Q153 91 150 133Q147 91 115 88Q147 85 150 49Z" fill="#fff6e3"/>']
@@ -88,7 +85,7 @@ function render(){
  if(g.url){const a=add(info,'a','View gift ↗');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer'}
  }
  $('#count').textContent=items.length+' gift'+(items.length===1?'':'s');
- $('#sample').textContent=demo?'Sample gifts · Preview':'';
+ $('#sample').textContent='';
 }
 $('select').onchange=render;
 $('#share').onclick=async()=>{
