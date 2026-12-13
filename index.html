@@ -2,6 +2,18 @@
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yves’ wishlist</title>
+<script>
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let theme;
+try { theme = localStorage.getItem('wishlist-theme'); } catch {}
+function applyTheme() {
+  const dark = theme ? theme === 'dark' : systemTheme.matches;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.getElementById('theme')?.setAttribute('aria-pressed', String(dark));
+}
+applyTheme();
+systemTheme.addEventListener('change', applyTheme);
+</script>
 <style>
 *{box-sizing:border-box}body{margin:auto;width:min(1100px,91%);background:#faf8f1;color:#20201e;font:16px Arial,sans-serif}
 header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -17,12 +29,35 @@ svg{width:100%;height:100%;max-height:230px}section{padding:22px}
 h2{font-size:23px;letter-spacing:-1px;margin:0}p{line-height:1.45;color:#57564e;margin:12px 0 22px}
 a{display:inline-block;font-weight:bold;font-size:14px}footer{margin:40px 0;padding:20px 0;border-top:1px solid;font-size:14px}
 @media(max-width:600px){button,select{font-size:14px;padding:9px 12px}h1{margin-top:36px}}
+
+header div{display:flex;align-items:center;gap:8px}
+#theme{padding:8px;display:grid;place-items:center}
+#theme svg{width:20px;height:20px}
+[data-theme=light] .sun,[data-theme=dark] .moon{display:none}
+[data-theme=dark]{color-scheme:dark;background:#161615}
+[data-theme=dark] body{background:#161615;color:#faf8f1}
+[data-theme=dark] article{background:#242421;border-color:#74746c}
+[data-theme=dark] figure{border-color:#74746c}
+[data-theme=dark] p{color:#d1d0c7}
+[data-theme=dark] em{color:#ff7959}
+[data-theme=dark] :is(button:hover,a:hover,.on){background:#faf8f1;color:#161615;border-color:#faf8f1}
+@media(max-width:370px){header strong{font-size:17px}header{gap:4px}#share{padding:9px}}
 </style>
-<header><strong><em>✳</em> Yves Bonami</strong><button id="share">Share list ↗</button></header>
+<header><strong><em>✳</em> Yves Bonami</strong><div><button id="theme" aria-label="Dark mode" title="Toggle dark mode">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+<path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg></button><button id="share">Share list ↗</button></div></header>
 <h1>My wishlist<em>.</em></h1>
 <nav><div id="filters"></div><select aria-label="Sort gifts"><option>List order</option><option>Price ↑</option><option>Price ↓</option></select></nav>
 <main></main><footer><span id="count"></span><span id="sample"></span></footer>
 <script>
+applyTheme();
+document.getElementById('theme').onclick = () => {
+  theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  try { localStorage.setItem('wishlist-theme', theme); } catch {}
+};
 // Edit this list, then set demo to false. Use an image URL or a relative file path for image.
 const demo = true;
 const gifts = [
