@@ -100,11 +100,17 @@ document.getElementById('theme').onclick = () => {
   try { localStorage.setItem('wishlist-theme', theme); } catch {}
 };
 const gifts = [
+ {name:"iFixit Multimeter",price:58.90,note:"Digitale multimeter · True RMS",image:"covers/digital-multimeter.webp",art:"meter",url:"https://www.galaxus.be/en/s4/product/ifixit-digital-multimeter-cat-iii-500v-handheld-multimeter-multimeter-65556383"},
+ {name:"iFixit Schuifmaat",note:"Digitale schuifmaat · 150 mm",image:"covers/digital-caliper.webp",art:"caliper",url:"https://www.amazon.com.be/-/en/dp/B0BZ6VYQKH/"},
+
  {name:"Hypermedia Systems",note:"Carson Gross, Adam Stepinski & Deniz Akşimşek · Harde kaft",image:"covers/hypermedia.webp",art:"hyper",url:"https://www.amazon.com.be/-/en/dp/B0C9S88QV6/"},
  {name:"Perfecth",price:26.99,estimate:true,note:"Queens of the Stone Age · Lp · Standaardeditie",image:"covers/perfecth.webp",art:"record",url:"https://www.bol.com/be/nl/p/perfecth/9300000377002486/"},
  {name:"Don't Mess Up Your Rice",price:26.18,note:"Nigel Ng (Uncle Roger) · Engelstalige uitgave met harde kaft",image:"covers/rice.webp",art:"rice",url:"https://www.bol.com/be/nl/p/don-t-mess-up-your-rice/9300000266607517/"}
 ];
 const art={
+meter:['#ffd469','<g transform="rotate(-12 150 110)"><rect x="83" y="12" width="134" height="196" rx="19" fill="#2871de"/><rect x="98" y="30" width="104" height="49" rx="6" fill="#e1f3cd"/><text x="150" y="66" text-anchor="middle" stroke="none" font-family="monospace" font-size="32">5.00</text><circle cx="150" cy="130" r="36"/><path d="M135 148l30-36" stroke="#fff9ee" stroke-width="9"/><circle cx="124" cy="185" r="8"/><circle cx="176" cy="185" r="8" fill="#ff5432"/></g>'],
+caliper:['#b9daca','<g transform="rotate(-24 150 110)"><path fill="#fff9ee" d="M31 80V43L49 66V88H280V110H50V156L26 135V80Z"/><path d="M57 94H278" stroke-dasharray="3 7" stroke-width="10"/><path fill="#fff9ee" d="M93 89V65L111 44V126L93 157V111Z"/><rect x="88" y="73" width="96" height="57" rx="7" fill="#2871de"/><rect x="98" y="82" width="76" height="31" fill="#e1f3cd"/><text x="136" y="105" text-anchor="middle" stroke="none" font-size="21" font-family="monospace">12.5</text><circle cx="108" cy="121" r="4" fill="#fc492b" stroke="none"/></g>'],
+
 hyper:['#a1cfbf','<g transform="rotate(-12 150 110)" stroke-linejoin="round"><path fill="#fff9eb" d="M75 26H218V205H75Q61 205 61 191V40Z"/><path d="M62 190V32Q62 20 74 20H218V179H75Q62 179 62 190Z"/><path d="M82 21V177" stroke="#fff9eb"/><circle cx="150" cy="96" r="52" fill="#ff6747"/><path d="M133 80L114 96L133 112M168 80L187 96L168 112M157 69L144 123" fill="none" stroke="#fff9eb" stroke-width="8"/></g>'],
 
 rice:['#ffad85','<g stroke-width="5"><path d="M146 124L234 22M170 125L265 40" stroke-width="8"/><path fill="#fff9e6" d="M57 123Q45 95 76 88Q77 62 106 64Q122 38 151 56Q185 40 195 69Q225 65 228 91Q256 95 243 123Z"/><path d="M99 90l6 -4m33 -10l6 3m18 16l7 -5m28 6l5 4" stroke-linecap="round"/><path d="M113 178h74v23h-74z"/><path fill="#284cdb" d="M48 116H252C235 221 65 221 48 116Z"/><path d="M56 137H244" stroke="#fff9e6" stroke-width="8"/></g>'],
