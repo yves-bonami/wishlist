@@ -19,9 +19,9 @@ systemTheme.addEventListener('change', applyTheme);
 nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 strong{font-size:21px;letter-spacing:-1px}
 button,a,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1.5px solid;border-radius:30px;padding:10px 16px;text-decoration:none}
-button:hover,a:hover,.on{background:#20201e;color:white;border-color:#20201e}
+button:hover,a:hover{background:#20201e;color:white;border-color:#20201e}
 h1{font-size:clamp(46px,8vw,100px);letter-spacing:-.075em;line-height:1;margin:55px 0 32px}
-em{color:#eb492a;font-style:normal}nav{margin-bottom:24px;flex-wrap:wrap}nav div{display:flex;gap:6px;flex-wrap:wrap}
+em{color:#eb492a;font-style:normal}nav{justify-content:flex-end;margin-bottom:24px;flex-wrap:wrap}nav div{display:flex;gap:6px;flex-wrap:wrap}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:22px}
 article{border:2px solid;border-radius:16px;overflow:hidden;background:#fffefa}
 figure{margin:0;border-bottom:2px solid;display:grid;place-items:center;height:235px}
@@ -40,21 +40,21 @@ nav div{display:flex;align-items:center;gap:8px}
 [data-theme=dark] figure{border-color:#74746c}
 [data-theme=dark] p{color:#d1d0c7}
 [data-theme=dark] em{color:#ff7959}
-[data-theme=dark] :is(button:hover,a:hover,.on){background:#faf8f1;color:#161615;border-color:#faf8f1}
+[data-theme=dark] :is(button:hover,a:hover){background:#faf8f1;color:#161615;border-color:#faf8f1}
 
 figure{position:relative}
 .preview{position:absolute;bottom:10px;right:10px;background:white;color:#20201e;border:2px solid #20201e;border-radius:9px;padding:4px;box-shadow:2px 3px #20201e;cursor:zoom-in}
-.preview img{display:block;width:52px;height:56px;object-fit:contain;background:white}
+.preview img{display:block;width:68px;height:72px;object-fit:contain;background:white}
 .preview:is(:hover,:focus-visible){transform:translateY(-3px)}
 dialog{background:white;color:#20201e;padding:12px;border:2px solid;border-radius:14px;max-width:92vw}
 dialog::backdrop{background:#000b}
 dialog img{display:block;max-width:100%;max-height:70vh;margin:auto;object-fit:contain}
 dialog .row{margin-bottom:10px}
 dialog button{padding:6px 12px;font-size:20px}
-@media(max-width:600px){nav div:last-child{width:100%;justify-content:space-between}figure>svg{width:82%;margin-right:12%}}
+@media(max-width:600px){nav div:last-child{width:100%;justify-content:space-between}figure>svg{width:78%;margin-right:18%}}
 </style>
 <h1>My wishlist<em>.</em></h1>
-<nav><div id="filters"></div><div><select aria-label="Sort gifts"><option>List order</option><option>Price ↑</option><option>Price ↓</option></select><button id="theme" aria-label="Dark mode" title="Toggle dark mode">
+<nav><div><select aria-label="Sort gifts"><option>List order</option><option>Price ↑</option><option>Price ↓</option></select><button id="theme" aria-label="Dark mode" title="Toggle dark mode">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -69,8 +69,8 @@ document.getElementById('theme').onclick = () => {
   try { localStorage.setItem('wishlist-theme', theme); } catch {}
 };
 const gifts = [
- {name:"Perfecth",category:"Music",price:26.99,estimate:true,note:"Queens of the Stone Age · Vinyl LP · Standard edition",image:"covers/perfecth.webp",art:"record",url:"https://www.bol.com/be/nl/p/perfecth/9300000377002486/"},
- {name:"Don't Mess Up Your Rice",category:"Books",price:26.18,note:"Nigel Ng (Uncle Roger) · English hardcover",image:"covers/rice.webp",art:"rice",url:"https://www.bol.com/be/nl/p/don-t-mess-up-your-rice/9300000266607517/"}
+ {name:"Perfecth",price:26.99,estimate:true,note:"Queens of the Stone Age · Vinyl LP · Standard edition",image:"covers/perfecth.webp",art:"record",url:"https://www.bol.com/be/nl/p/perfecth/9300000377002486/"},
+ {name:"Don't Mess Up Your Rice",price:26.18,note:"Nigel Ng (Uncle Roger) · English hardcover",image:"covers/rice.webp",art:"rice",url:"https://www.bol.com/be/nl/p/don-t-mess-up-your-rice/9300000266607517/"}
 ];
 const art={
 rice:['#ffad85','<g stroke-width="5"><path d="M146 124L234 22M170 125L265 40" stroke-width="8"/><path fill="#fff9e6" d="M57 123Q45 95 76 88Q77 62 106 64Q122 38 151 56Q185 40 195 69Q225 65 228 91Q256 95 243 123Z"/><path d="M99 90l6 -4m33 -10l6 3m18 16l7 -5m28 6l5 4" stroke-linecap="round"/><path d="M113 178h74v23h-74z"/><path fill="#284cdb" d="M48 116H252C235 221 65 221 48 116Z"/><path d="M56 137H244" stroke="#fff9e6" stroke-width="8"/></g>'],
@@ -79,13 +79,11 @@ pad:['#a8bdfb','<g transform="rotate(12 150 110)" stroke-width="5"><path d="M94 
 picks:['#f6d569','<defs><path id="pick" d="M150 197Q132 197 82 99Q43 18 150 22Q257 18 218 99Q168 197 150 197Z"/></defs><use href="#pick" transform="rotate(-32 150 190)"/><use href="#pick" fill="#fff6e3" transform="rotate(32 150 190)"/><use href="#pick" fill="#fc502c"/><path d="M150 49Q153 85 185 88Q153 91 150 133Q147 91 115 88Q147 85 150 49Z" fill="#fff6e3"/>']
 };
 const $=s=>document.querySelector(s);
-let category='All';
+
 function add(parent,tag,value=''){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
 function render(){
- const main=$('main');main.replaceChildren();$('#filters').replaceChildren();
- for(const c of new Set(['All',...gifts.map(g=>g.category)])){
- const b=add($('#filters'),'button',c);b.classList.toggle('on',category===c);b.setAttribute('aria-pressed',category===c);b.onclick=()=>{category=c;render();$('#filters .on').focus()}}
- const items=gifts.filter(g=>category==='All'||g.category===category),sort=$('select').selectedIndex;
+ const main=$('main');main.replaceChildren();
+ const items=gifts.slice(),sort=$('select').selectedIndex;
  if(sort)items.sort((a,b)=>(a.price-b.price)*(sort===1?1:-1));
  for(const g of items){
  const card=add(main,'article'),fig=add(card,'figure'),[color,svg]=art[g.art]||['#d5e5bb','<path d="M60 88h180v105H60zM46 59h208v38H46z"/><path stroke="#fff" stroke-width="18" d="M150 60v133"/>'];
