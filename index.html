@@ -16,8 +16,8 @@ systemTheme.addEventListener('change', applyTheme);
 </script>
 <style>
 *{box-sizing:border-box}body{margin:auto;width:min(1100px,91%);background:#faf8f1;color:#20201e;font:16px Arial,sans-serif}
-header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{padding:24px 0;border-bottom:2px solid}strong{font-size:21px;letter-spacing:-1px}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+strong{font-size:21px;letter-spacing:-1px}
 button,a,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1.5px solid;border-radius:30px;padding:10px 16px;text-decoration:none}
 button:hover,a:hover,.on{background:#20201e;color:white;border-color:#20201e}
 h1{font-size:clamp(46px,8vw,100px);letter-spacing:-.075em;line-height:1;margin:55px 0 32px}
@@ -30,7 +30,7 @@ h2{font-size:23px;letter-spacing:-1px;margin:0}p{line-height:1.45;color:#57564e;
 a{display:inline-block;font-weight:bold;font-size:14px}footer{margin:40px 0;padding:20px 0;border-top:1px solid;font-size:14px}
 @media(max-width:600px){button,select{font-size:14px;padding:9px 12px}h1{margin-top:36px}}
 
-header div{display:flex;align-items:center;gap:8px}
+nav div{display:flex;align-items:center;gap:8px}
 #theme{padding:8px;display:grid;place-items:center}
 #theme svg{width:20px;height:20px}
 [data-theme=light] .sun,[data-theme=dark] .moon{display:none}
@@ -41,15 +41,25 @@ header div{display:flex;align-items:center;gap:8px}
 [data-theme=dark] p{color:#d1d0c7}
 [data-theme=dark] em{color:#ff7959}
 [data-theme=dark] :is(button:hover,a:hover,.on){background:#faf8f1;color:#161615;border-color:#faf8f1}
-@media(max-width:370px){header strong{font-size:17px}header{gap:4px}#share{padding:9px}}
+
+figure{position:relative}
+.preview{position:absolute;bottom:10px;right:10px;background:white;color:#20201e;border:2px solid #20201e;border-radius:9px;padding:4px;box-shadow:2px 3px #20201e;cursor:zoom-in}
+.preview img{display:block;width:52px;height:56px;object-fit:contain;background:white}
+.preview:is(:hover,:focus-visible){transform:translateY(-3px)}
+dialog{background:white;color:#20201e;padding:12px;border:2px solid;border-radius:14px;max-width:92vw}
+dialog::backdrop{background:#000b}
+dialog img{display:block;max-width:100%;max-height:70vh;margin:auto;object-fit:contain}
+dialog .row{margin-bottom:10px}
+dialog button{padding:6px 12px;font-size:20px}
+@media(max-width:600px){nav div:last-child{width:100%;justify-content:space-between}figure>svg{width:82%;margin-right:12%}}
 </style>
-<header><strong><em>✳</em> Yves Bonami</strong><div><button id="theme" aria-label="Dark mode" title="Toggle dark mode">
+<h1>My wishlist<em>.</em></h1>
+<nav><div id="filters"></div><div><select aria-label="Sort gifts"><option>List order</option><option>Price ↑</option><option>Price ↓</option></select><button id="theme" aria-label="Dark mode" title="Toggle dark mode">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-</svg></button><button id="share">Share list ↗</button></div></header>
-<h1>My wishlist<em>.</em></h1>
-<nav><div id="filters"></div><select aria-label="Sort gifts"><option>List order</option><option>Price ↑</option><option>Price ↓</option></select></nav>
+</svg></button></div></nav>
+<dialog aria-labelledby="product"><div class="row"><strong id="product"></strong><button aria-label="Close preview">×</button></div><img alt=""></dialog>
 <main></main><footer><span id="count"></span><span id="sample"></span></footer>
 <script>
 applyTheme();
@@ -59,8 +69,8 @@ document.getElementById('theme').onclick = () => {
   try { localStorage.setItem('wishlist-theme', theme); } catch {}
 };
 const gifts = [
- {name:"Perfecth",category:"Music",price:26.99,estimate:true,note:"Queens of the Stone Age · Vinyl LP · Standard edition",art:"record",url:"https://www.bol.com/be/nl/p/perfecth/9300000377002486/"},
- {name:"Don't Mess Up Your Rice",category:"Books",price:26.18,note:"Nigel Ng (Uncle Roger) · English hardcover",art:"rice",url:"https://www.bol.com/be/nl/p/don-t-mess-up-your-rice/9300000266607517/"}
+ {name:"Perfecth",category:"Music",price:26.99,estimate:true,note:"Queens of the Stone Age · Vinyl LP · Standard edition",image:"covers/perfecth.webp",art:"record",url:"https://www.bol.com/be/nl/p/perfecth/9300000377002486/"},
+ {name:"Don't Mess Up Your Rice",category:"Books",price:26.18,note:"Nigel Ng (Uncle Roger) · English hardcover",image:"covers/rice.webp",art:"rice",url:"https://www.bol.com/be/nl/p/don-t-mess-up-your-rice/9300000266607517/"}
 ];
 const art={
 rice:['#ffad85','<g stroke-width="5"><path d="M146 124L234 22M170 125L265 40" stroke-width="8"/><path fill="#fff9e6" d="M57 123Q45 95 76 88Q77 62 106 64Q122 38 151 56Q185 40 195 69Q225 65 228 91Q256 95 243 123Z"/><path d="M99 90l6 -4m33 -10l6 3m18 16l7 -5m28 6l5 4" stroke-linecap="round"/><path d="M113 178h74v23h-74z"/><path fill="#284cdb" d="M48 116H252C235 221 65 221 48 116Z"/><path d="M56 137H244" stroke="#fff9e6" stroke-width="8"/></g>'],
@@ -80,8 +90,18 @@ function render(){
  for(const g of items){
  const card=add(main,'article'),fig=add(card,'figure'),[color,svg]=art[g.art]||['#d5e5bb','<path d="M60 88h180v105H60zM46 59h208v38H46z"/><path stroke="#fff" stroke-width="18" d="M150 60v133"/>'];
  fig.style.background=color;
- if(g.image){const img=add(fig,'img');img.src=g.image;img.alt=g.name;img.style='width:100%;height:230px;object-fit:contain'}
- else fig.innerHTML='<svg aria-hidden="true" viewBox="0 0 300 220" fill="#20201e" stroke="#20201e" stroke-width="4" stroke-linejoin="round">'+svg+'</svg>';
+ fig.innerHTML='<svg aria-hidden="true" viewBox="0 0 300 220" fill="#20201e" stroke="#20201e" stroke-width="4" stroke-linejoin="round">'+svg+'</svg>';
+ if(g.image){
+   const b=add(fig,'button');b.className='preview';
+   b.setAttribute('aria-label','Preview '+g.name);b.title='Preview product';
+   const thumb=add(b,'img');thumb.src=g.image;thumb.alt='';
+   b.onclick=()=>{
+     $('#product').textContent=g.name;
+     $('dialog img').src=g.image;
+     $('dialog img').alt=g.name+' cover';
+     $('dialog').showModal();
+   };
+ }
  const info=add(card,'section'),row=add(info,'div');row.className='row';add(row,'h2',g.name);add(row,'strong',(g.estimate?'≈€':'€')+g.price);add(info,'p',g.note);
  if(g.url){const a=add(info,'a','View gift ↗');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer'}
  }
@@ -89,10 +109,7 @@ function render(){
  $('#sample').textContent='';
 }
 $('select').onchange=render;
-$('#share').onclick=async()=>{
- if(location.protocol==='file:'){alert('Share the published page once it is online.');return}
- try{if(navigator.share)await navigator.share({title:document.title,url:location.href});
- else{await navigator.clipboard.writeText(location.href);$('#share').textContent='Link copied ✓'}}
- catch(e){if(e.name!=='AbortError')prompt('Copy this link',location.href)}
-};render();
+$('dialog button').onclick=()=>$('dialog').close();
+$('dialog').onclick=e=>{if(e.target===$('dialog')) $('dialog').close()};
+render();
 </script></html>
