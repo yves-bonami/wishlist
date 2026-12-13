@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yves’ wishlist</title>
+<title>Yves' Wishlist</title>
 <script>
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 let theme;
@@ -16,21 +16,21 @@ systemTheme.addEventListener('change', applyTheme);
 </script>
 <style>
 *{box-sizing:border-box}body{margin:auto;width:min(1100px,91%);background:#faf8f1;color:#20201e;font:16px Arial,sans-serif}
-nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.heading,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 strong{font-size:21px;letter-spacing:-1px}
-button,a,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1.5px solid;border-radius:30px;padding:10px 16px;text-decoration:none}
+button,a{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1.5px solid;border-radius:30px;padding:10px 16px;text-decoration:none}
 button:hover,a:hover{background:#20201e;color:white;border-color:#20201e}
-h1{font-size:clamp(46px,8vw,100px);letter-spacing:-.075em;line-height:1;margin:55px 0 32px}
-em{color:#eb492a;font-style:normal}nav{justify-content:flex-end;margin-bottom:24px;flex-wrap:wrap}nav div{display:flex;gap:6px;flex-wrap:wrap}
+
+
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:22px}
 article{border:2px solid;border-radius:16px;overflow:hidden;background:#fffefa}
 figure{margin:0;border-bottom:2px solid;display:grid;place-items:center;height:235px}
 svg{width:100%;height:100%;max-height:230px}section{padding:22px}
 h2{font-size:23px;letter-spacing:-1px;margin:0}p{line-height:1.45;color:#57564e;margin:12px 0 22px}
-a{display:inline-block;font-weight:bold;font-size:14px}footer{margin:40px 0;padding:20px 0;border-top:1px solid;font-size:14px}
-@media(max-width:600px){button,select{font-size:14px;padding:9px 12px}h1{margin-top:36px}}
+a{display:inline-block;font-weight:bold;font-size:14px}
+@media(max-width:600px){button{font-size:14px;padding:9px 12px}}
 
-nav div{display:flex;align-items:center;gap:8px}
+
 #theme{padding:8px;display:grid;place-items:center}
 #theme svg{width:20px;height:20px}
 [data-theme=light] .sun,[data-theme=dark] .moon{display:none}
@@ -39,7 +39,7 @@ nav div{display:flex;align-items:center;gap:8px}
 [data-theme=dark] article{background:#242421;border-color:#74746c}
 [data-theme=dark] figure{border-color:#74746c}
 [data-theme=dark] p{color:#d1d0c7}
-[data-theme=dark] em{color:#ff7959}
+
 [data-theme=dark] :is(button:hover,a:hover){background:#faf8f1;color:#161615;border-color:#faf8f1}
 
 figure{position:relative}
@@ -51,16 +51,18 @@ dialog::backdrop{background:#000b}
 dialog img{display:block;max-width:100%;max-height:70vh;margin:auto;object-fit:contain}
 dialog .row{margin-bottom:10px}
 dialog button{padding:6px 12px;font-size:20px}
-@media(max-width:600px){nav div:last-child{width:100%;justify-content:space-between}figure>svg{width:78%;margin-right:18%}}
+@media(max-width:600px){figure>svg{width:78%;margin-right:18%}}
+.heading{margin:clamp(28px,5vw,56px) 0 32px}
+h1{font-size:clamp(28px,8vw,88px);letter-spacing:-.065em;line-height:1;margin:0}
+main{padding-bottom:32px}
 </style>
-<h1>My wishlist<em>.</em></h1>
-<nav><div><select aria-label="Sort gifts"><option>List order</option><option>Price ↑</option><option>Price ↓</option></select><button id="theme" aria-label="Dark mode" title="Toggle dark mode">
+<div class="heading"><h1>Yves' Wishlist</h1><button id="theme" aria-label="Dark mode" title="Toggle dark mode">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-</svg></button></div></nav>
+</svg></button></div>
 <dialog aria-labelledby="product"><div class="row"><strong id="product"></strong><button aria-label="Close preview">×</button></div><img alt=""></dialog>
-<main></main><footer><span id="count"></span><span id="sample"></span></footer>
+<main></main>
 <script>
 applyTheme();
 document.getElementById('theme').onclick = () => {
@@ -75,17 +77,13 @@ const gifts = [
 const art={
 rice:['#ffad85','<g stroke-width="5"><path d="M146 124L234 22M170 125L265 40" stroke-width="8"/><path fill="#fff9e6" d="M57 123Q45 95 76 88Q77 62 106 64Q122 38 151 56Q185 40 195 69Q225 65 228 91Q256 95 243 123Z"/><path d="M99 90l6 -4m33 -10l6 3m18 16l7 -5m28 6l5 4" stroke-linecap="round"/><path d="M113 178h74v23h-74z"/><path fill="#284cdb" d="M48 116H252C235 221 65 221 48 116Z"/><path d="M56 137H244" stroke="#fff9e6" stroke-width="8"/></g>'],
 record:['#ffac91','<g transform="rotate(-12 150 110)"><circle cx="181" cy="112" r="87"/><circle cx="181" cy="112" r="74" fill="none" stroke="#555" stroke-width="9" stroke-dasharray="65 51"/><circle cx="181" cy="112" r="30" fill="#ffd443"/><circle cx="181" cy="112" r="5"/><path fill="#fff5dd" d="M37 24h145v174H37z"/><path d="M38 196L181 25v171Z" fill="#224be5"/><circle cx="87" cy="78" r="36" fill="#ff492b"/></g>'],
-pad:['#a8bdfb','<g transform="rotate(12 150 110)" stroke-width="5"><path d="M94 58Q59 52 47 108L34 168Q33 217 76 189L110 149H190L224 189Q267 217 266 168L253 108Q241 52 206 58Z"/><path fill="#fff8e4" d="M94 46Q59 40 47 96L34 156Q33 205 76 177L110 137H190L224 177Q267 205 266 156L253 96Q241 40 206 46Z"/><path d="M80 68h14v16h16v14H94v16H80V98H64V84h16Z"/><circle cx="200" cy="99" r="11" fill="#fe502a"/><circle cx="227" cy="80" r="11" fill="#ffce29"/><path d="M132 108h11m13 0h11"/></g>'],
-picks:['#f6d569','<defs><path id="pick" d="M150 197Q132 197 82 99Q43 18 150 22Q257 18 218 99Q168 197 150 197Z"/></defs><use href="#pick" transform="rotate(-32 150 190)"/><use href="#pick" fill="#fff6e3" transform="rotate(32 150 190)"/><use href="#pick" fill="#fc502c"/><path d="M150 49Q153 85 185 88Q153 91 150 133Q147 91 115 88Q147 85 150 49Z" fill="#fff6e3"/>']
 };
 const $=s=>document.querySelector(s);
 
 function add(parent,tag,value=''){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
 function render(){
  const main=$('main');main.replaceChildren();
- const items=gifts.slice(),sort=$('select').selectedIndex;
- if(sort)items.sort((a,b)=>(a.price-b.price)*(sort===1?1:-1));
- for(const g of items){
+ for(const g of gifts){
  const card=add(main,'article'),fig=add(card,'figure'),[color,svg]=art[g.art]||['#d5e5bb','<path d="M60 88h180v105H60zM46 59h208v38H46z"/><path stroke="#fff" stroke-width="18" d="M150 60v133"/>'];
  fig.style.background=color;
  fig.innerHTML='<svg aria-hidden="true" viewBox="0 0 300 220" fill="#20201e" stroke="#20201e" stroke-width="4" stroke-linejoin="round">'+svg+'</svg>';
@@ -103,10 +101,7 @@ function render(){
  const info=add(card,'section'),row=add(info,'div');row.className='row';add(row,'h2',g.name);add(row,'strong',(g.estimate?'≈€':'€')+g.price);add(info,'p',g.note);
  if(g.url){const a=add(info,'a','View gift ↗');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer'}
  }
- $('#count').textContent=items.length+' gift'+(items.length===1?'':'s');
- $('#sample').textContent='';
 }
-$('select').onchange=render;
 $('dialog button').onclick=()=>$('dialog').close();
 $('dialog').onclick=e=>{if(e.target===$('dialog')) $('dialog').close()};
 render();
