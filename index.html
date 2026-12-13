@@ -59,6 +59,7 @@ document.getElementById('theme').onclick = () => {
   try { localStorage.setItem('wishlist-theme', theme); } catch {}
 };
 const gifts = [
+ {name:"Perfecth",category:"Music",price:26.99,estimate:true,note:"Queens of the Stone Age · Vinyl LP · Standard edition",art:"record",url:"https://www.bol.com/be/nl/p/perfecth/9300000377002486/"},
  {name:"Don't Mess Up Your Rice",category:"Books",price:26.18,note:"Nigel Ng (Uncle Roger) · English hardcover",art:"rice",url:"https://www.bol.com/be/nl/p/don-t-mess-up-your-rice/9300000266607517/"}
 ];
 const art={
@@ -81,7 +82,7 @@ function render(){
  fig.style.background=color;
  if(g.image){const img=add(fig,'img');img.src=g.image;img.alt=g.name;img.style='width:100%;height:230px;object-fit:contain'}
  else fig.innerHTML='<svg aria-hidden="true" viewBox="0 0 300 220" fill="#20201e" stroke="#20201e" stroke-width="4" stroke-linejoin="round">'+svg+'</svg>';
- const info=add(card,'section'),row=add(info,'div');row.className='row';add(row,'h2',g.name);add(row,'strong','€'+g.price);add(info,'p',g.note);
+ const info=add(card,'section'),row=add(info,'div');row.className='row';add(row,'h2',g.name);add(row,'strong',(g.estimate?'≈€':'€')+g.price);add(info,'p',g.note);
  if(g.url){const a=add(info,'a','View gift ↗');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer'}
  }
  $('#count').textContent=items.length+' gift'+(items.length===1?'':'s');
